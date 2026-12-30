@@ -139,19 +139,19 @@ public static class ExtraUIWorldCreation
         var config = ModContent.GetInstance<ExtraWorldSizesConfig>();
         
         var titles = new LocalizedText[] {
-            Language.GetOrRegister(mod.GetLocalizationKey("UI.WorldSizeTiny"), () => "Tiny"),
+            Language.GetText(mod.GetLocalizationKey("UI.WorldSizeTiny")),
             Lang.menu[92],
-            config.EnableHugeWorldSize && config.EnableTinyWorldSize ? Language.GetOrRegister(mod.GetLocalizationKey("UI.WorldSizeHMedium"), () => "Med.") : Lang.menu[93],
+            config.EnableHugeWorldSize && config.EnableTinyWorldSize ? Language.GetText(mod.GetLocalizationKey("UI.WorldSizeHMedium")) : Lang.menu[93],
             Lang.menu[94],
-            Language.GetOrRegister(mod.GetLocalizationKey("UI.WorldSizeHuge"), () => "Huge")
+            Language.GetText(mod.GetLocalizationKey("UI.WorldSizeHuge"))
         };
         
         var descriptions = new LocalizedText[] {
-            Language.GetOrRegister(mod.GetLocalizationKey("UI.WorldDescriptionSizeTiny"), () => "Quick and compact for unique challenges and testing."),
+            Language.GetText(mod.GetLocalizationKey("UI.WorldDescriptionSizeTiny")),
             Language.GetText("UI.WorldDescriptionSizeSmall"),
             Language.GetText("UI.WorldDescriptionSizeMedium"),
             Language.GetText("UI.WorldDescriptionSizeLarge"),
-            Language.GetOrRegister(mod.GetLocalizationKey("UI.WorldDescriptionSizeHuge"), () => "Oversized for near endless exploration or large servers.")
+            Language.GetText(mod.GetLocalizationKey("UI.WorldDescriptionSizeHuge"))
         };
 
         var colors = new Color[] {
