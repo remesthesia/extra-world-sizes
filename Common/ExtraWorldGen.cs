@@ -2,6 +2,7 @@ using System;
 using ExtraWorldSizes.Core;
 using MonoMod.Cil;
 using Terraria;
+using Terraria.Map;
 using Terraria.ModLoader;
 using static Terraria.WorldGen;
 
@@ -17,6 +18,7 @@ public static class ExtraWorldGen
 
     public static void OnLoad()
     {
+        On_WorldGen.clearWorld += On_clearWorld;
         On_WorldGen.GetWorldSize += On_GetWorldSize;
         IL_WorldGen.SmashAltar += IL_SmashAltar;
     }
@@ -25,8 +27,24 @@ public static class ExtraWorldGen
     {
         IL_WorldGen.SmashAltar -= IL_SmashAltar;
         On_WorldGen.GetWorldSize -= On_GetWorldSize;
+        On_WorldGen.clearWorld -= On_clearWorld;
     }
-    
+
+    // Credit to https://github.com/Lysidor | https://github.com/jjohnsnaill/SubworldLibrary/issues/76
+    private static void On_clearWorld(On_WorldGen.orig_clearWorld orig)
+    {
+        orig();
+        int needX = (Main.maxTilesX + 199) / 200 * 200;
+        int needY = (Main.maxTilesY + 149) / 150 * 150;
+        WorldMap old = Main.Map;
+        int oldX = old?.MaxWidth ?? 0, oldY = old?.MaxHeight ?? 0;
+        if (oldX < needX || oldY < needY)
+        {
+            int newX = Math.Max(oldX, needX), newY = Math.Max(oldY, needY);
+            Main.Map = new WorldMap(newX, newY);
+        }
+    }
+
     private static int On_GetWorldSize(On_WorldGen.orig_GetWorldSize orig)
     {
         return Main.maxTilesX switch
