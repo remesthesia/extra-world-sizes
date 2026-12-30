@@ -1,0 +1,3 @@
+displayName = Extra World Sizes
+author = Remesthesia
+version = 0.1
