@@ -47,3 +47,11 @@ Configs: {
 		}
 	}
 }
+
+UI: {
+	WorldSizeTiny: Tiny
+	WorldSizeHuge: Huge
+	WorldSizeHMedium: Medium
+	WorldDescriptionSizeHuge: Oversized for near endless exploration or large servers.
+	WorldDescriptionSizeTiny: Quick and compact for unique challenges and testing.
+}

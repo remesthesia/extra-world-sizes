@@ -1,9 +1,11 @@
-using System.ComponentModel;
 using ExtraWorldSizes.Common;
+using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using Terraria.ModLoader.Config;
 
 namespace ExtraWorldSizes.Core;
 
+[SuppressMessage("ReSharper", "ClassNeverInstantiated.Global")]
 public sealed class ExtraWorldSizesConfig : ModConfig
 {
     public override ConfigScope Mode => ConfigScope.ClientSide;
