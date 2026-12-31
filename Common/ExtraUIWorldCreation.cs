@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using Microsoft.Xna.Framework;
-using ExtraWorldSizes.Core;
+using ExtraWorldSizesContinued.Core;
 using MonoMod.Cil;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
@@ -11,7 +11,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
  
-namespace ExtraWorldSizes.Common;
+namespace ExtraWorldSizesContinued.Common;
 
 public static class ExtraUIWorldCreation
 {
@@ -97,7 +97,7 @@ public static class ExtraUIWorldCreation
         _sizeChoice = ModContent.GetInstance<ExtraWorldSizesConfig>().DefaultWorldSize;
         if (_sizeChoice == WorldSizeID.Huge && !config.EnableHugeWorldSize) _sizeChoice = WorldSizeID.Large;
         if (_sizeChoice == WorldSizeID.Tiny && !config.EnableTinyWorldSize) _sizeChoice = WorldSizeID.Small;
-
+        
         foreach (var button in _sizeButtons) button.SetCurrentOption(_sizeChoice);
 
         var difficultyButtons = (Array)typeof(UIWorldCreation).GetField("_difficultyButtons", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(self);
@@ -113,15 +113,22 @@ public static class ExtraUIWorldCreation
         }
 
         var evilButtons = (Array)typeof(UIWorldCreation).GetField("_evilButtons", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(self);
-        if (evilButtons == null) return;
-        
-        foreach (var button in evilButtons)
+        if (evilButtons != null)
         {
-            if (button == null) continue;
+            foreach (var button in evilButtons)
+            {
+                if (button == null) continue;
                 
-            var methodInfo = button.GetType().GetMethod("SetCurrentOption", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-            methodInfo?.Invoke(button, new[] { Enum.ToObject(button.GetType().GenericTypeArguments[0], 0) });
+                var methodInfo = button.GetType().GetMethod("SetCurrentOption", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                methodInfo?.Invoke(button, new[] { Enum.ToObject(button.GetType().GenericTypeArguments[0], 0) });
+            }
         }
+        
+        
+        _optionSizeField ??= typeof(UIWorldCreation).GetField("_optionSize", BindingFlags.Instance | BindingFlags.NonPublic);
+        _optionSizeField?.SetValue(self, Math.Clamp((int)_sizeChoice - 1, 0, 2));
+
+        UpdatePreviewPlate(self);
     }
     private static void On_AddWorldSizeOptions(On_UIWorldCreation.orig_AddWorldSizeOptions orig, UIWorldCreation self, UIElement container, float accumulatedHeight, UIElement.MouseEvent clickEvent, string tagGroup, float usableWidthPercent)
     {
@@ -239,7 +246,16 @@ public static class ExtraUIWorldCreation
                 case WorldSizeID.Large: 
                 default: break;
             }
+            
+            var config = ModContent.GetInstance<ExtraWorldSizesConfig>();
+        
+            _sizeChoice = ModContent.GetInstance<ExtraWorldSizesConfig>().DefaultWorldSize;
+            if (_sizeChoice == WorldSizeID.Huge && !config.EnableHugeWorldSize) _sizeChoice = WorldSizeID.Large;
+            if (_sizeChoice == WorldSizeID.Tiny && !config.EnableTinyWorldSize) _sizeChoice = WorldSizeID.Small;
         });
+        
+       
+
     }
     #endregion
 

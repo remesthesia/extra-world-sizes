@@ -1,9 +1,9 @@
-using ExtraWorldSizes.Common;
+using ExtraWorldSizesContinued.Common;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using Terraria.ModLoader.Config;
 
-namespace ExtraWorldSizes.Core;
+namespace ExtraWorldSizesContinued.Core;
 
 [SuppressMessage("ReSharper", "ClassNeverInstantiated.Global")]
 public sealed class ExtraWorldSizesConfig : ModConfig

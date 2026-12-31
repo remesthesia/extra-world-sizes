@@ -51,7 +51,59 @@ Configs: {
 UI: {
 	WorldSizeTiny: Tiny
 	WorldSizeHuge: Huge
-	WorldSizeHMedium: Medium
+	WorldSizeHMedium: Med.
 	WorldDescriptionSizeHuge: Oversized for near endless exploration or large servers.
 	WorldDescriptionSizeTiny: Quick and compact for unique challenges and testing.
+}
+
+ontinued: {
+	Configs: {
+		ExtraWorldSizesConfig: {
+			DisplayName: Extra World Sizes Config
+
+			EnableTinyWorldSize: {
+				Label: Enable Tiny World Size
+				Tooltip: ""
+			}
+
+			EnableHugeWorldSize: {
+				Label: Enable Huge World Size
+				Tooltip: ""
+			}
+
+			DefaultWorldSize: {
+				Label: Default World Size
+				Tooltip: ""
+			}
+		}
+
+		WorldSizeID: {
+			Tooltip: ""
+
+			Tiny: {
+				Label: Tiny
+				Tooltip: ""
+			}
+
+			Small: {
+				Label: Small
+				Tooltip: ""
+			}
+
+			Medium: {
+				Label: Medium
+				Tooltip: ""
+			}
+
+			Large: {
+				Label: Large
+				Tooltip: ""
+			}
+
+			Huge: {
+				Label: Huge
+				Tooltip: ""
+			}
+		}
+	}
 }

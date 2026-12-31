@@ -1,12 +1,12 @@
 using System;
-using ExtraWorldSizes.Core;
+using ExtraWorldSizesContinued.Core;
 using MonoMod.Cil;
 using Terraria;
 using Terraria.Map;
 using Terraria.ModLoader;
 using static Terraria.WorldGen;
 
-namespace ExtraWorldSizes.Common;
+namespace ExtraWorldSizesContinued.Common;
 
 public static class ExtraWorldGen
 {

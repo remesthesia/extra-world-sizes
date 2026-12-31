@@ -1,10 +1,10 @@
-using ExtraWorldSizes.Core;
+using ExtraWorldSizesContinued.Core;
 using Terraria;
 using Terraria.IO;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace ExtraWorldSizes.Common;
+namespace ExtraWorldSizesContinued.Common;
 
 public static class ExtraWorldFileData
 {

@@ -1,4 +1,4 @@
-namespace ExtraWorldSizes.Common;
+namespace ExtraWorldSizesContinued.Common;
 
 public enum WorldSizeID
 {

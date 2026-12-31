@@ -1,13 +1,14 @@
 using System;
 using System.Reflection;
-using ExtraWorldSizes.Common;
+using ExtraWorldSizesContinued.Common;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Localization;
 using Terraria.Map;
 using Terraria.ModLoader;
+using Terraria.Social.Steam;
 
-namespace ExtraWorldSizes.Core;
+namespace ExtraWorldSizesContinued.Core;
 
 public sealed class ExtraWorldSizesMain : Mod
 {
@@ -29,6 +30,7 @@ public sealed class ExtraWorldSizesMain : Mod
             ExtraWorldFileData.OnLoad();
             ExtraWorldGen.OnLoad();
         }
+        
     }
 
     public override void Unload()
